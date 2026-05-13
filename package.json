@@ -1,0 +1,48 @@
+{
+  "name": "openclaw-rappi",
+  "version": "0.2.0",
+  "description": "Local assisted Rappi ordering service for OpenClaw. Builds carts and can advance to checkout handoff in visible Chrome while stopping before final purchase.",
+  "type": "module",
+  "private": false,
+  "bin": {
+    "openclaw-rappi": "./bin/openclaw-rappi.js"
+  },
+  "files": [
+    "bin/",
+    "dist/",
+    "LICENSE",
+    "README.md",
+    "package.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsx src/index.ts",
+    "prepack": "npm run build",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "keywords": [
+    "openclaw",
+    "rappi",
+    "automation",
+    "cdp"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zarruk/openclaw-rappi.git"
+  },
+  "bugs": {
+    "url": "https://github.com/zarruk/openclaw-rappi/issues"
+  },
+  "homepage": "https://github.com/zarruk/openclaw-rappi#readme",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {
+    "@types/node": "latest",
+    "typescript": "latest",
+    "tsx": "latest"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
