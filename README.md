@@ -13,11 +13,20 @@ It opens a visible Chrome session through Chrome DevTools Protocol (CDP), create
 - Before final purchase, requires exact approval text: `APRUEBO COMPRA RAPPI <draftId>`.
 - Re-checks the visible checkout total and delivery address before clicking the final order button.
 
-## Install
+## Install from GitHub
+
+The companion OpenClaw skill is designed to bootstrap this service from GitHub when it does not detect a healthy local service.
+
+Manual install:
 
 ```bash
-npm install -g openclaw-rappi
-openclaw-rappi
+INSTALL_DIR="$HOME/.openclaw/tools/openclaw-rappi"
+mkdir -p "$(dirname "$INSTALL_DIR")"
+git clone https://github.com/zarruk/openclaw-rappi.git "$INSTALL_DIR"
+cd "$INSTALL_DIR"
+npm install
+npm run build
+./scripts/install-launchd.sh
 ```
 
 For local development:
@@ -101,4 +110,4 @@ curl -X POST http://127.0.0.1:4777/drafts/<draftId>/confirm-purchase \
 
 ## OpenClaw skill
 
-Install the companion skill through ClawHub when published, then keep this service running locally. The skill is responsible for collecting the user's order request, calling this service, summarizing checkout, and sending a native approval button where the chat channel supports it.
+Install the companion skill through ClawHub. On first use, the skill checks `GET /health`; if the service is missing, it clones this GitHub repo into `$HOME/.openclaw/tools/openclaw-rappi`, installs dependencies, builds, starts the service, and only then proceeds with the order workflow.
